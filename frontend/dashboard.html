@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - NDIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/style.css">
+    <script>
+        // Redirect if not logged in
+        if (!localStorage.getItem('token')) window.location.href = '/login.html';
+    </script>
+</head>
+<body class="bg-slate-50 flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <div class="sidebar w-64 flex-shrink-0 flex flex-col hidden md:flex">
+        <div class="h-16 flex items-center px-6 border-b border-blue-900 border-opacity-50">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="Gov Logo" class="h-8 w-8 filter brightness-0 invert mr-2">
+            <span class="text-white font-bold text-lg">NDIS Portal</span>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <nav class="px-4 space-y-1">
+                <a href="/dashboard.html" class="sidebar-link active flex items-center px-2 py-3 rounded-md">
+                    <svg class="mr-3 h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    Dashboard
+                </a>
+                <a href="/register.html" class="sidebar-link flex items-center px-2 py-3 rounded-md">
+                    <svg class="mr-3 h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Apply for Certificates
+                </a>
+                <button onclick="logout()" class="sidebar-link flex items-center px-2 py-3 rounded-md w-full text-left">
+                    <svg class="mr-3 h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                    Logout
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white shadow-sm h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 border-b border-gray-200">
+            <div class="flex items-center md:hidden">
+                <span class="text-blue-900 font-bold text-lg">NDIS</span>
+            </div>
+            <div class="flex-1 flex justify-end">
+                <div class="ml-4 flex items-center md:ml-6">
+                    <span class="text-sm font-medium text-gray-700" id="userNameDisplay">Welcome</span>
+                    <img class="h-8 w-8 rounded-full ml-3 bg-gray-200 p-1" src="https://upload.wikimedia.org/wikipedia/commons/9/99/Sample_User_Icon.png" alt="">
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto bg-slate-50 p-4 sm:p-6 lg:p-8">
+            <div class="max-w-7xl mx-auto">
+                <h1 class="text-2xl font-semibold text-gray-900 mb-6">My Dashboard</h1>
+
+                <!-- Upload Section -->
+                <div class="bg-white rounded-lg shadow p-6 mb-8 border border-gray-200">
+                    <h2 class="text-lg font-medium text-gray-900 mb-4">Upload Document</h2>
+                    <form id="uploadForm" class="flex flex-col sm:flex-row gap-4 items-end">
+                        <div class="flex-1 w-full">
+                            <label class="block text-sm font-medium text-gray-700">Document Type</label>
+                            <select id="docType" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md border" required>
+                                <option value="Aadhaar Card">Aadhaar Card</option>
+                                <option value="PAN Card">PAN Card</option>
+                                <option value="Voter ID">Voter ID</option>
+                                <option value="Driving License">Driving License</option>
+                                <option value="Birth Certificate">Birth Certificate</option>
+                            </select>
+                        </div>
+                        <div class="flex-1 w-full">
+                            <label class="block text-sm font-medium text-gray-700">Select File (PDF/Image)</label>
+                            <input type="file" id="fileInput" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 border border-gray-300 rounded-md p-1" required>
+                        </div>
+                        <button type="submit" class="btn-primary px-6 py-2 rounded-md font-medium h-10 w-full sm:w-auto">Upload</button>
+                    </form>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- My Documents -->
+                    <div class="bg-white rounded-lg shadow overflow-hidden border border-gray-200">
+                        <div class="px-6 py-5 border-b border-gray-200 bg-gray-50 flex justify-between items-center">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900">Stored Documents</h3>
+                            <button onclick="loadDocuments()" class="text-blue-600 hover:text-blue-800 text-sm">Refresh</button>
+                        </div>
+                        <div class="p-6">
+                            <div id="docsLoader" class="loader hidden"></div>
+                            <ul id="documentsList" class="divide-y divide-gray-200">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- My Applications -->
+                    <div class="bg-white rounded-lg shadow overflow-hidden border border-gray-200">
+                        <div class="px-6 py-5 border-b border-gray-200 bg-gray-50 flex justify-between items-center">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900">My Applications</h3>
+                            <button onclick="loadApplications()" class="text-blue-600 hover:text-blue-800 text-sm">Refresh</button>
+                        </div>
+                        <div class="p-6">
+                            <div id="appsLoader" class="loader hidden"></div>
+                            <ul id="applicationsList" class="divide-y divide-gray-200">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/public/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if(user) {
+                document.getElementById('userNameDisplay').innerText = `Welcome, ${user.full_name}`;
+            }
+            loadDocuments();
+            loadApplications();
+        });
+
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const docType = document.getElementById('docType').value;
+            const fileInput = document.getElementById('fileInput');
+
+            if (fileInput.files.length === 0) {
+                showAlert('Please select a file', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('document_type', docType);
+            formData.append('document', fileInput.files[0]);
+
+            try {
+                await apiRequest('/documents/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                showAlert('Document uploaded successfully!');
+                document.getElementById('uploadForm').reset();
+                loadDocuments();
+            } catch (error) {}
+        });
+
+        async function loadDocuments() {
+            document.getElementById('docsLoader').classList.remove('hidden');
+            const list = document.getElementById('documentsList');
+            list.innerHTML = '';
+            
+            try {
+                const docs = await apiRequest('/documents');
+                document.getElementById('docsLoader').classList.add('hidden');
+                
+                if(docs.length === 0) {
+                    list.innerHTML = '<li class="py-4 text-center text-gray-500">No documents found.</li>';
+                    return;
+                }
+
+                docs.forEach(doc => {
+                    const li = document.createElement('li');
+                    li.className = 'py-4 flex items-center justify-between';
+                    li.innerHTML = `
+                        <div class="flex items-center">
+                            <svg class="h-8 w-8 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">${doc.document_type}</p>
+                                <p class="text-xs text-gray-500">Uploaded: ${new Date(doc.upload_date).toLocaleDateString()}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="status-badge status-${doc.status.toLowerCase()} capitalize">${doc.status}</span>
+                            <a href="${doc.file_path}" target="_blank" class="text-blue-600 hover:text-blue-900 text-sm font-medium">View</a>
+                        </div>
+                    `;
+                    list.appendChild(li);
+                });
+            } catch (error) {
+                document.getElementById('docsLoader').classList.add('hidden');
+            }
+        }
+
+        async function loadApplications() {
+            document.getElementById('appsLoader').classList.remove('hidden');
+            const list = document.getElementById('applicationsList');
+            list.innerHTML = '';
+            
+            try {
+                const apps = await apiRequest('/documents/applications');
+                document.getElementById('appsLoader').classList.add('hidden');
+                
+                if(apps.length === 0) {
+                    list.innerHTML = '<li class="py-4 text-center text-gray-500">No applications found.</li>';
+                    return;
+                }
+
+                apps.forEach(app => {
+                    const li = document.createElement('li');
+                    li.className = 'py-4 flex items-center justify-between';
+                    li.innerHTML = `
+                        <div class="flex items-center">
+                            <svg class="h-8 w-8 text-indigo-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">${app.document_type}</p>
+                                <p class="text-xs text-gray-500">Applied: ${new Date(app.submission_date).toLocaleDateString()}</p>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="status-badge status-${app.application_status.toLowerCase()} capitalize">${app.application_status}</span>
+                        </div>
+                    `;
+                    list.appendChild(li);
+                });
+            } catch (error) {
+                document.getElementById('appsLoader').classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
